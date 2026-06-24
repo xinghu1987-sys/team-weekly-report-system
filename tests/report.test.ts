@@ -70,4 +70,26 @@ describe("createReport", () => {
       },
     );
   });
+
+  it("rejects week numbers outside ISO week range", () => {
+    for (const week of ["2026-W00", "2026-W54", "2026-W99"]) {
+      assert.throws(
+        () =>
+          createReport(
+            {
+              author: "张三",
+              week,
+              done: "完成列表页",
+              nextPlan: "完善 API",
+              risk: "",
+            },
+            clock,
+          ),
+        {
+          name: "ReportValidationError",
+          message: "week must match YYYY-Www",
+        },
+      );
+    }
+  });
 });

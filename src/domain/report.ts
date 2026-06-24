@@ -21,7 +21,7 @@ export type ReportClock = {
   now: () => Date;
 };
 
-const WEEK_PATTERN = /^\d{4}-W\d{2}$/;
+const WEEK_PATTERN = /^\d{4}-W(0[1-9]|[1-4]\d|5[0-3])$/;
 
 export class ReportValidationError extends Error {
   constructor(message: string) {
