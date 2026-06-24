@@ -1,13 +1,11 @@
 import { randomUUID } from "node:crypto";
 import { createServer } from "node:http";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
 import { createRequestHandler } from "./http/app.js";
 import { MemoryReportStore } from "./store/memoryStore.js";
 
 const port = Number(process.env.PORT ?? 3000);
-const currentDir = dirname(fileURLToPath(import.meta.url));
-const publicDir = join(currentDir, "..", "public");
+const publicDir = join(process.cwd(), "public");
 
 const store = new MemoryReportStore({
   createId: randomUUID,
