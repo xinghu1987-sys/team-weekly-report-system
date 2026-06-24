@@ -1,78 +1,78 @@
-# Weekly Report System Implementation Plan
+# 团队周报系统实现计划
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **给后续执行者的要求：** 按任务逐项执行，优先使用独立上下文做 review。任务使用复选框语法（`- [ ]`）跟踪状态，不能跳过验证命令，也不能把“已验证”当作证据。
 
-**Goal:** Build a minimum usable team weekly report system with five REST API operations, one H5 list page, one shared create/edit form, workflow evidence, and a reusable skill artifact.
+**目标：** 完成一个最小可用的团队周报系统，包含 5 个 REST API、一个 H5 列表页、一个创建/编辑共用表单、完整流程证据和可复用的技能沉淀。
 
-**Architecture:** A single Node.js process serves both the JSON API and the static H5 frontend. Business rules live in small TypeScript modules, storage is an in-memory repository, and browser JavaScript calls the API directly. The implementation favors low setup risk over framework breadth because the assignment penalizes environment delays.
+**架构：** 单个 Node.js 进程同时提供 JSON API 和静态 H5 页面。业务规则拆到小型 TypeScript 模块中，数据暂存在内存仓库里，浏览器端 JavaScript 直接调用 API。该方案优先降低环境风险；题目明确预警不要把时间耗在数据库或框架配置上，这一点必须严肃对待。
 
-**Tech Stack:** Node.js 24, TypeScript, Node built-in `http`, native H5, `node:test`, Biome, in-memory storage.
+**技术栈：** Node.js 24、TypeScript、Node 内置 `http`、原生 H5、`node:test`、Biome、内存存储。
 
 ---
 
-## Requirement Understanding
+## 需求理解
 
-Deliver a workflow-compliant minimum weekly report system: five REST endpoints plus a usable H5 list/form UI, backed by validation and evidence that the six-step process was actually followed.
+交付一个符合流程验收的最小团队周报系统：后端提供 5 个 REST 端点，前端提供可用的 H5 列表和共用表单，并用证据证明 6 步流程真实执行过。
 
-## Approach Options Considered
+## 已比较方案
 
-1. **Recommended: Node.js 24 + TypeScript + native H5**
-   - Pros: low runtime dependency risk, enough structure for type checking and API tests, easy to keep commits small.
-   - Cons: UI is hand-written instead of React, so form state must stay deliberately simple.
+1. **推荐方案：Node.js 24 + TypeScript + 原生 H5**
+   - 优点：运行时依赖少，类型检查和 API 测试可落地，容易控制单次提交不超过 3 个文件。
+   - 缺点：没有 React 的组件状态管理，需要刻意保持前端表单逻辑简单。
 
 2. **Express/Fastify + React/Vite**
-   - Pros: familiar ecosystem and cleaner frontend component model.
-   - Cons: depends on package installation and more files; higher risk of breaking the `<=3 files per commit` evidence rule.
+   - 优点：生态成熟，前端组件模型更熟悉。
+   - 缺点：需要安装更多依赖，文件数量更多，更容易违反 `<=3 files per commit` 的证据要求。
 
 3. **Python FastAPI + React**
-   - Pros: clean API typing if dependencies exist.
-   - Cons: FastAPI, pytest, ruff, and mypy are not installed in this environment.
+   - 优点：如果依赖齐全，API 类型和校验表达比较清晰。
+   - 缺点：当前环境未安装 FastAPI、pytest、ruff、mypy，贸然选择会把时间浪费在环境上。
 
-## Exact File List
+## 精确文件清单
 
-- Create: `package.json`
-- Create: `tsconfig.json`
-- Create: `biome.json`
-- Create: `src/domain/report.ts`
-- Create: `src/store/memoryStore.ts`
-- Create: `src/http/app.ts`
-- Create: `src/server.ts`
-- Create: `public/index.html`
-- Create: `public/styles.css`
-- Create: `public/app.js`
-- Create: `tests/report.test.ts`
-- Create: `tests/memoryStore.test.ts`
-- Create: `tests/api.test.ts`
-- Create: `docs/evidence.md`
-- Create: `SKILL.md`
-- Create: `reflection.md`
+- 新建：`package.json`
+- 新建：`tsconfig.json`
+- 新建：`biome.json`
+- 新建：`src/domain/report.ts`
+- 新建：`src/store/memoryStore.ts`
+- 新建：`src/http/app.ts`
+- 新建：`src/server.ts`
+- 新建：`public/index.html`
+- 新建：`public/styles.css`
+- 新建：`public/app.js`
+- 新建：`tests/report.test.ts`
+- 新建：`tests/memoryStore.test.ts`
+- 新建：`tests/api.test.ts`
+- 新建：`docs/evidence.md`
+- 新建：`SKILL.md`
+- 新建：`reflection.md`
 
-## Minimum Implementation Path
+## 最小实现路径
 
-1. Scaffold TypeScript scripts and tooling, then commit the setup.
-2. Add failing domain validation tests, implement `WeeklyReport` validation, and commit.
-3. Add failing store CRUD/filter tests, implement the in-memory store, and commit.
-4. Add failing API tests for list/detail/create/update/delete and validation, implement HTTP routing, and commit.
-5. Add the H5 list and shared create/edit form, then commit.
-6. Run test/typecheck/lint commands, capture exit codes, perform review, fix any P0, and commit evidence plus `SKILL.md`.
+1. 搭建 TypeScript 脚本和工具配置，然后提交。
+2. 先写失败的领域校验测试，再实现 `WeeklyReport` 校验，然后提交。
+3. 先写失败的内存存储 CRUD/筛选测试，再实现内存仓库，然后提交。
+4. 先写失败的 API 测试，覆盖列表、详情、创建、更新、删除和校验失败，再实现 HTTP 路由，然后提交。
+5. 实现 H5 列表和创建/编辑共用表单，然后提交。
+6. 运行测试、类型检查、lint，记录退出码；执行独立 review；修复所有 P0；最后提交证据文档和 `SKILL.md`。
 
-## Three Most Likely Failure Points
+## 三个最可能失败点
 
-1. **Dependency install risk:** `pnpm add -D typescript @types/node @biomejs/biome` may need network approval. If it fails, stop and report; do not pretend typecheck/lint exists.
-2. **API path parsing risk:** `/api/reports/:id` and `/api/reports?author=` must be separated correctly, especially for not-found and filter tests.
-3. **Evidence risk:** A working app still fails grading if `git log`, `git show --stat`, command exit codes, and review findings are not pasted in order.
+1. **依赖安装风险：** `pnpm add -D typescript @types/node @biomejs/biome` 可能需要联网权限。如果失败，必须停下报告，不能假装类型检查或 lint 已经存在。
+2. **API 路径解析风险：** `/api/reports/:id` 与 `/api/reports?author=` 必须区分清楚，尤其是资源不存在和作者筛选场景。
+3. **证据缺失风险：** 应用能运行不等于作业能通过；`git log`、`git show --stat`、命令退出码、review findings 必须按顺序贴入证据文档。
 
-## Verification Commands
+## 验证命令
 
-- Test: `pnpm test`
-- Type check: `pnpm typecheck`
-- Lint: `pnpm lint`
+- 测试：`pnpm test`
+- 类型检查：`pnpm typecheck`
+- Lint：`pnpm lint`
 
-Each final evidence entry must include the command, exit code, and relevant output snippet.
+最终证据里每条命令都必须包含命令文本、退出码和关键输出片段。
 
-## Commit Discipline
+## 提交纪律
 
-Each commit must touch no more than three files. Planned commit groups:
+每次提交最多触碰 3 个文件。计划提交分组如下：
 
 1. `docs: add project map and implementation plan`
    - `AGENTS.md`
@@ -100,10 +100,10 @@ Each commit must touch no more than three files. Planned commit groups:
    - `SKILL.md`
    - `reflection.md`
 
-## Review Plan
+## Review 计划
 
-Run an independent review against the final diff and the PDF-derived requirements. Findings must use P0/P1/P2 labels and include `file:line`. Any P0 must be fixed before final evidence is written.
+在最终 diff 和 PDF 需求基础上做独立 review。Findings 必须使用 P0/P1/P2 标签，并包含 `file:line`。所有 P0 必须在最终证据写入前修复。
 
-## Stop Point
+## 停止点
 
-This is the required Plan step. Business code starts only after the user confirms with a clear implementation signal such as `implement as planned`.
+这里是题目要求的 Plan 阶段。业务代码必须等用户给出明确实现信号后再开始，例如：`按计划实现`。
