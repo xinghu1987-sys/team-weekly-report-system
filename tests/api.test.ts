@@ -91,7 +91,7 @@ describe("reports API", () => {
     );
 
     assert.equal(allResponse.status, 200);
-    assert.equal((await readJson(allResponse) as unknown[]).length, 2);
+    assert.equal(((await readJson(allResponse)) as unknown[]).length, 2);
     assert.deepEqual(
       ((await readJson(filteredResponse)) as Array<{ author: string }>).map(
         (report) => report.author,

@@ -2,8 +2,8 @@ import { createReadStream } from "node:fs";
 import { stat } from "node:fs/promises";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { extname, join, normalize, resolve } from "node:path";
-import { ReportValidationError, type ReportInput } from "../domain/report.js";
-import { MemoryReportStore } from "../store/memoryStore.js";
+import { type ReportInput, ReportValidationError } from "../domain/report.js";
+import type { MemoryReportStore } from "../store/memoryStore.js";
 
 type AppOptions = {
   publicDir?: string;
@@ -67,7 +67,11 @@ async function handleReportsApi(
   const method = request.method ?? "GET";
 
   if (method === "GET" && !id) {
-    writeJson(response, 200, store.list(url.searchParams.get("author") ?? undefined));
+    writeJson(
+      response,
+      200,
+      store.list(url.searchParams.get("author") ?? undefined),
+    );
     return;
   }
 
@@ -161,7 +165,10 @@ async function serveStatic(
 
   const root = resolve(publicDir);
   const requested = pathname === "/" ? "/index.html" : pathname;
-  const normalized = normalize(decodeURIComponent(requested)).replace(/^(\.\.[/\\])+/, "");
+  const normalized = normalize(decodeURIComponent(requested)).replace(
+    /^(\.\.[/\\])+/,
+    "",
+  );
   const filePath = resolve(join(root, normalized));
 
   if (!filePath.startsWith(root)) {
@@ -177,7 +184,8 @@ async function serveStatic(
     }
 
     response.writeHead(200, {
-      "content-type": MIME_TYPES[extname(filePath)] ?? "application/octet-stream",
+      "content-type":
+        MIME_TYPES[extname(filePath)] ?? "application/octet-stream",
     });
     createReadStream(filePath).pipe(response);
   } catch {
