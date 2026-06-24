@@ -5,7 +5,7 @@
 - 本地仓库：`C:\Users\55345\Documents\zhoubao`
 - 当前分支：`codex/weekly-report-system`
 - 证据生成前代码 Head：`168d9fe94cc1f7a1add1eeb47704488415e7853e`
-- Git 仓库链接：当前未配置远程仓库，`git remote -v` 无输出。需要用户提供远程仓库地址或授权创建远程仓库后补齐。
+- Git 仓库链接：https://github.com/xinghu1987-sys/team-weekly-report-system
 - 本地访问地址：`http://127.0.0.1:3000/`
 
 ## 1. 项目地图
