@@ -161,4 +161,23 @@ describe("reports API", () => {
     });
     assert.equal(missingDeleteResponse.status, 404);
   });
+
+  it("rejects report URLs with extra path segments", async () => {
+    await fetch(`${baseUrl}/api/reports`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        author: "成员A",
+        week: "2026-W26",
+        done: "完成 API",
+        nextPlan: "联调页面",
+        risk: "",
+      }),
+    });
+
+    const response = await fetch(`${baseUrl}/api/reports/report-1/extra`);
+
+    assert.equal(response.status, 404);
+    assert.deepEqual(await readJson(response), { error: "not found" });
+  });
 });

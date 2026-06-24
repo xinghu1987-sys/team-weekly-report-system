@@ -50,6 +50,11 @@ async function handleRequest(
   const segments = url.pathname.split("/").filter(Boolean);
 
   if (segments[0] === "api" && segments[1] === "reports") {
+    if (segments.length > 3) {
+      writeJson(response, 404, { error: "not found" });
+      return;
+    }
+
     await handleReportsApi(request, response, store, url, segments[2]);
     return;
   }
