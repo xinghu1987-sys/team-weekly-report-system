@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>团队周报系统</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>团队周报系统</h1>
+        <p>按成员和周次维护最小可用周报</p>
+      </div>
+      <div class="summary" aria-live="polite">
+        <span id="reportCount">0</span>
+        <span>条周报</span>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="list-pane" aria-labelledby="listTitle">
+        <div class="pane-header">
+          <div>
+            <h2 id="listTitle">周报列表</h2>
+            <p id="statusText">正在读取数据</p>
+          </div>
+          <button class="primary" id="newButton" type="button">新建</button>
+        </div>
+
+        <form class="filter-bar" id="filterForm">
+          <label for="authorFilter">作者筛选</label>
+          <input id="authorFilter" name="author" placeholder="输入成员名称" />
+          <button type="submit">筛选</button>
+          <button class="ghost" id="clearFilterButton" type="button">清空</button>
+        </form>
+
+        <div class="report-list" id="reportList"></div>
+      </section>
+
+      <section class="editor-pane" aria-labelledby="formTitle">
+        <div class="pane-header">
+          <div>
+            <h2 id="formTitle">新建周报</h2>
+            <p>创建和编辑共用同一个表单</p>
+          </div>
+        </div>
+
+        <form class="report-form" id="reportForm">
+          <input id="reportId" type="hidden" />
+
+          <label for="author">作者</label>
+          <input id="author" name="author" autocomplete="off" required />
+
+          <label for="week">周次</label>
+          <input
+            id="week"
+            name="week"
+            autocomplete="off"
+            placeholder="2026-W26"
+            pattern="\\d{4}-W\\d{2}"
+            required
+          />
+
+          <label for="done">本周完成</label>
+          <textarea id="done" name="done" rows="5"></textarea>
+
+          <label for="nextPlan">下周计划</label>
+          <textarea id="nextPlan" name="nextPlan" rows="5"></textarea>
+
+          <label for="risk">风险</label>
+          <textarea id="risk" name="risk" rows="4" placeholder="可留空"></textarea>
+
+          <div class="form-actions">
+            <button class="primary" type="submit">保存</button>
+            <button class="ghost" id="resetButton" type="button">重置</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
