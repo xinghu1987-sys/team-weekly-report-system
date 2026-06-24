@@ -6,8 +6,8 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "start": "node dist/server.js",
-    "dev": "pnpm build && node dist/server.js",
-    "test": "pnpm build && node --test \"dist/tests/*.test.js\"",
+    "dev": "tsc -p tsconfig.json && node dist/server.js",
+    "test": "tsc -p tsconfig.json && node --test \"dist/tests/*.test.js\"",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "biome check ."
   },
