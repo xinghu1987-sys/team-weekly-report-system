@@ -1,5 +1,5 @@
-import { createServer } from "node:http";
 import { randomUUID } from "node:crypto";
+import { createServer } from "node:http";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequestHandler } from "./http/app.js";
@@ -17,5 +17,7 @@ const store = new MemoryReportStore({
 const server = createServer(createRequestHandler(store, { publicDir }));
 
 server.listen(port, () => {
-  console.log(`Team weekly report system listening on http://127.0.0.1:${port}`);
+  console.log(
+    `Team weekly report system listening on http://127.0.0.1:${port}`,
+  );
 });

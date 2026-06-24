@@ -30,7 +30,10 @@ export class ReportValidationError extends Error {
   }
 }
 
-export function createReport(input: ReportInput, clock: ReportClock): WeeklyReport {
+export function createReport(
+  input: ReportInput,
+  clock: ReportClock,
+): WeeklyReport {
   assertValidReportInput(input);
 
   return {
